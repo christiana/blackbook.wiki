@@ -1,9 +1,10 @@
 <body>
-Black Book REST API
+<h1>Black Book REST API</h1>
 <p>
 Arguments are passed using JSON format.
 </p>
 
+<h2>Methods</h2>
 <table border=\"1\">
 <tr>
     <th>method</th>
@@ -137,7 +138,7 @@ Arguments are passed using JSON format.
 
 
 
-
+<h2>Objects</h2>
 <table border=\"1\">
 <tr>
     <th>object</th>
@@ -145,8 +146,6 @@ Arguments are passed using JSON format.
     <th>contents</th>
 </tr>
 
-trip_object:
-        json dict: id, name, date, description
 <tr>
     <td>trip_object</td>
     <td>One trip</td>
@@ -162,12 +161,6 @@ trip_object:
     <td>One payment made by one person (creaditor) on behalf of a subset of the others.</td>
     <td>text/json: id, creditor, amount, description, date, participants.<br>No participants means all.</td>
 </tr>
-<tr>
-    <td></td>
-    <td></td>
-    <td></td>
-</tr>
-
 </table>
 
 
