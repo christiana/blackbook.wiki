@@ -20,10 +20,12 @@ Arguments are passed using JSON format.
     <td></td>
     <td>text/html</td>
 </tr>
+<tr style="border-bottom:1px solid black"><td colspan="100%"></td></tr>
+
 <tr>
     <td>GET</td>
     <td>/trips</td>
-    <td>Return a list of trips</td>
+    <td>Get list of trips</td>
     <td></td>
     <td>text/json list of id:string</td>
 </tr>
@@ -34,7 +36,6 @@ Arguments are passed using JSON format.
     <td>trip_object<br>(containing suggested trip_id)</td>
     <td>text/json trip_id:string</td>
 </tr>
-
 <tr>
     <td>GET</td>
     <td>/trips/{trip}</td>
@@ -56,11 +57,12 @@ Arguments are passed using JSON format.
     <td></td>
     <td></td>
 </tr>
+<tr style="border-bottom:1px solid black"><td colspan="100%"></td></tr>
 
 <tr>
     <td>GET</td>
     <td>/trips/{trip}/persons</td>
-    <td>return a list of persons</td>
+    <td>Get list of persons</td>
     <td></td>
     <td>text/json list of id:string</td>
 </tr>
@@ -85,24 +87,46 @@ Arguments are passed using JSON format.
     <td></td>
     <td></td>
 </tr>
+<tr style="border-bottom:1px solid black"><td colspan="100%"></td></tr>
+
 <tr>
     <td>GET</td>
+    <td>/trips/{trip}/payments</td>
+    <td>Get list of payments ids</td>
     <td></td>
-    <td></td>
+    <td>text/json list of id:string</td>
+</tr>
+<tr>
+    <td>PUT</td>
+    <td>/trips/{trip}/payments</td>
+    <td>New payment</td>
+    <td>payment_object<br>(fails if id already exist)</td>
     <td></td>
 </tr>
 <tr>
-    <td>GET</td>
-    <td></td>
-    <td></td>
+    <td>POST</td>
+    <td>/trips/{trip}/payments/{payment}</td>
+    <td>Update payment</td>
+    <td>payment_object</td>
     <td></td>
 </tr>
 <tr>
-    <td>GET</td>
-    <td></td>
+    <td>DELETE</td>
+    <td>/trips/{trip}/payments/{payment}</td>
+    <td>Remove payment</td>
     <td></td>
     <td></td>
 </tr>
+<tr style="border-bottom:1px solid black"><td colspan="100%"></td></tr>
+
+<tr>
+    <td>VARIES</td>
+    <td>/trips/{trip}/debts/{debt}</td>
+    <td>Debts, collection of methods similar to payment.</td>
+    <td></td>
+    <td></td>
+</tr>
+<tr style="border-bottom:1px solid black"><td colspan="100%"></td></tr>
 
 </table>
 
@@ -132,6 +156,11 @@ trip_object:
     <td>person_object</td>
     <td>One person in the context of a trip. Name, weight (how much of the total should be paid by the person), balance (how much should the person pay or get back).</td>
     <td>text/json: id, name, weight, balance.<br>Balance is readonly</td>
+</tr>
+<tr>
+    <td>payment_object</td>
+    <td>One payment made by one person (creaditor) on behalf of a subset of the others.</td>
+    <td>text/json: id, creditor, amount, description, date, participants.<br>No participants means all.</td>
 </tr>
 <tr>
     <td></td>
