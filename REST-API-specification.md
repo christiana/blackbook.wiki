@@ -101,8 +101,8 @@ Arguments are passed using JSON format.
     <td>PUT</td>
     <td>/trips/{trip}/payments</td>
     <td>New payment</td>
-    <td>payment_object<br>(fails if id already exist)</td>
-    <td></td>
+    <td>payment_object<br>(fails if id already exist). Use id="" to request a new id</td>
+    <td>text/json id:string</td>
 </tr>
 <tr>
     <td>POST</td>
