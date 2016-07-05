@@ -172,13 +172,23 @@ Arguments are passed using JSON format.
 </tr>
 <tr>
     <td>payment_object</td>
-    <td>One payment made by one person (creditor) on behalf of a subset of the others.</td>
-    <td>text/json: id, type, creditor, amount, description, date, participants.<br>No participants means all.</td>
+    <td>One payment made by one person (creditor) on behalf of a subset of the others (participants).</td>
+    <td>text/json: id, type, creditor, amount, currency, rate, description, date, participants.<br>No participants means all.</td>
 </tr>
 <tr>
     <td>payment_type</td>
     <td>Type of payment. <br>type=split: Amount should be split among all participants according to weight.<br>type=debt: participants owes the creditor the given amount. </td>
     <td>One of {split, debt}. </td>
+</tr>
+<tr>
+    <td>currency</td>
+    <td>The type of currency used in a payment.</td>
+    <td>text, use standard acronyms (NOK, EUR, ...). Default is NOK.</td>
+</tr>
+<tr>
+    <td>rate</td>
+    <td>Exchange rate for the given currency, from payment currency to internal currency.</td>
+    <td>Default is 1.</td>
 </tr>
 </table>
 
