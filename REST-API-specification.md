@@ -163,30 +163,44 @@ Arguments are passed using JSON format.
 <tr>
     <td>trip_object</td>
     <td>One trip</td>
-    <td>id, name, date, description :string</td>
+    <td>id:string,<br> name:string,<br> date:iso_date,<br> description:string</td>
 </tr>
 <tr>
     <td>person_object</td>
     <td>One person in the context of a trip. Name, weight (how much of the total should be paid by the person), balance (how much should the person pay or get back).</td>
-    <td>text/json: id, name, weight, balance.<br>Balance is readonly</td>
+    <td>text/json: 
+        id:string,<br>
+        name:string,<br>
+        weight:float,<br> 
+        balance:float,readonly.</td>
 </tr>
 <tr>
     <td>payment_object</td>
     <td>One payment made by one person (creditor) on behalf of a subset of the others (participants).</td>
-    <td>text/json: id, type, creditor, amount, currency, rate, description, date, participants.<br>No participants means all.</td>
+    <td>text/json:<br> 
+        id:string,<br> 
+        type:payment_type,<br> 
+        creditor:string,<br> 
+        amount:float,<br> 
+        currency:currency_type,<br> 
+        rate:rate_type,<br> 
+        description:string,<br> 
+        date:iso_date,<br> 
+        participants:list_of_person_id.<br>
+        No participants means all.</td>
 </tr>
 <tr>
     <td>payment_type</td>
     <td>Type of payment. <br>type=split: Amount should be split among all participants according to weight.<br>type=debt: participants owes the creditor the given amount. </td>
-    <td>One of {split, debt}. </td>
+    <td>string, One of {split, debt}. </td>
 </tr>
 <tr>
-    <td>currency</td>
+    <td>currency_type</td>
     <td>The type of currency used in a payment.</td>
     <td>text, use standard acronyms (NOK, EUR, ...). Default is none.</td>
 </tr>
 <tr>
-    <td>rate</td>
+    <td>rate_type</td>
     <td>Exchange rate for the given currency, from payment currency to internal currency.</td>
     <td>Default is 1.</td>
 </tr>
