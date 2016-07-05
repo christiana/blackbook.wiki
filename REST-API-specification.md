@@ -75,6 +75,13 @@ Arguments are passed using JSON format.
     <td></td>
 </tr>
 <tr>
+    <td>GET</td>
+    <td>/trips/{trip}/persons/{person}</td>
+    <td>Get person</td>
+    <td></td>
+    <td>person_object</td>
+</tr>
+<tr>
     <td>POST</td>
     <td>/trips/{trip}/persons/{person}</td>
     <td>Update person</td>
@@ -103,6 +110,13 @@ Arguments are passed using JSON format.
     <td>New payment</td>
     <td>payment_object<br>(fails if id already exist). Use id="" to request a new id</td>
     <td>text/json id:string</td>
+</tr>
+<tr>
+    <td>GET</td>
+    <td>/trips/{trip}/payments/{payment}</td>
+    <td>Get payment</td>
+    <td></td>
+    <td>payment_object</td>
 </tr>
 <tr>
     <td>POST</td>
@@ -158,8 +172,13 @@ Arguments are passed using JSON format.
 </tr>
 <tr>
     <td>payment_object</td>
-    <td>One payment made by one person (creaditor) on behalf of a subset of the others.</td>
-    <td>text/json: id, creditor, amount, description, date, participants.<br>No participants means all.</td>
+    <td>One payment made by one person (creditor) on behalf of a subset of the others.</td>
+    <td>text/json: id, type, creditor, amount, description, date, participants.<br>No participants means all.</td>
+</tr>
+<tr>
+    <td>payment_type</td>
+    <td>Type of payment. <br>type=split: Amount should be split among all participants according to weight.<br>type=debt: participants owes the creditor the given amount. </td>
+    <td>One of {split, debt}. </td>
 </tr>
 </table>
 
