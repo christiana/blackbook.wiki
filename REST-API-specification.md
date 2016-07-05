@@ -183,7 +183,7 @@ Arguments are passed using JSON format.
 <tr>
     <td>currency</td>
     <td>The type of currency used in a payment.</td>
-    <td>text, use standard acronyms (NOK, EUR, ...). Default is NOK.</td>
+    <td>text, use standard acronyms (NOK, EUR, ...). Default is none.</td>
 </tr>
 <tr>
     <td>rate</td>
