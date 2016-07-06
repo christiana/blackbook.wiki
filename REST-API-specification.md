@@ -31,7 +31,7 @@ Arguments are passed using JSON format.
     <td>text/json list of id:string</td>
 </tr>
 <tr>
-    <td>PUT</td>
+    <td>POST</td>
     <td>/trips</td>
     <td>Generate new trip</td>
     <td>trip_object<br>(containing suggested trip_id)</td>
@@ -45,7 +45,7 @@ Arguments are passed using JSON format.
     <td>trip_object</td>
 </tr>
 <tr>
-    <td>POST</td>
+    <td>PUT</td>
     <td>/trips/{trip}</td>
     <td>Update trip</td>
     <td>trip_object</td>
@@ -68,7 +68,7 @@ Arguments are passed using JSON format.
     <td>text/json list of id:string</td>
 </tr>
 <tr>
-    <td>PUT</td>
+    <td>POST</td>
     <td>/trips/{trip}/persons</td>
     <td>add a person</td>
     <td>person_object<br>(fails if id already exist)</td>
@@ -82,7 +82,7 @@ Arguments are passed using JSON format.
     <td>person_object</td>
 </tr>
 <tr>
-    <td>POST</td>
+    <td>PUT</td>
     <td>/trips/{trip}/persons/{person}</td>
     <td>Update person</td>
     <td>person_object</td>
@@ -105,7 +105,7 @@ Arguments are passed using JSON format.
     <td>text/json list of id:string</td>
 </tr>
 <tr>
-    <td>PUT</td>
+    <td>POST</td>
     <td>/trips/{trip}/payments</td>
     <td>New payment</td>
     <td>payment_object<br>(fails if id already exist). Use id="" to request a new id</td>
@@ -119,7 +119,7 @@ Arguments are passed using JSON format.
     <td>payment_object</td>
 </tr>
 <tr>
-    <td>POST</td>
+    <td>PUT</td>
     <td>/trips/{trip}/payments/{payment}</td>
     <td>Update payment</td>
     <td>payment_object</td>
