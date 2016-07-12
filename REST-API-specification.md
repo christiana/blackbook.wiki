@@ -1,7 +1,6 @@
 <body>
 <h1>Black Book REST API</h1>
 <p>
-Arguments are passed using JSON format.
 </p>
 
 <h2>Methods</h2>
@@ -28,14 +27,14 @@ Arguments are passed using JSON format.
     <td>/trips</td>
     <td>Get list of trips</td>
     <td></td>
-    <td>text/json list of id:string</td>
+    <td>application/json list of id:string</td>
 </tr>
 <tr>
     <td>POST</td>
     <td>/trips</td>
     <td>Generate new trip</td>
     <td>trip_object<br>(containing suggested trip_id)</td>
-    <td>text/json trip_id:string</td>
+    <td>application/json trip_id:string</td>
 </tr>
 <tr>
     <td>GET</td>
@@ -65,7 +64,7 @@ Arguments are passed using JSON format.
     <td>/trips/{trip}/persons</td>
     <td>Get list of persons</td>
     <td></td>
-    <td>text/json list of id:string</td>
+    <td>application/json list of id:string</td>
 </tr>
 <tr>
     <td>POST</td>
@@ -102,14 +101,14 @@ Arguments are passed using JSON format.
     <td>/trips/{trip}/payments</td>
     <td>Get list of payments ids</td>
     <td></td>
-    <td>text/json list of id:string</td>
+    <td>application/json list of id:string</td>
 </tr>
 <tr>
     <td>POST</td>
     <td>/trips/{trip}/payments</td>
     <td>New payment</td>
     <td>payment_object<br>(fails if id already exist). Use id="" to request a new id</td>
-    <td>text/json id:string</td>
+    <td>application/json id:string</td>
 </tr>
 <tr>
     <td>GET</td>
@@ -168,7 +167,7 @@ Arguments are passed using JSON format.
 <tr>
     <td>person_object</td>
     <td>One person in the context of a trip. Name, weight (how much of the total should be paid by the person), balance (how much should the person pay or get back).</td>
-    <td>text/json: 
+    <td>application/json: 
         id:string,<br>
         name:string,<br>
         weight:float,<br> 
@@ -177,7 +176,7 @@ Arguments are passed using JSON format.
 <tr>
     <td>payment_object</td>
     <td>One payment made by one person (creditor) on behalf of a subset of the others (participants).</td>
-    <td>text/json:<br> 
+    <td>application/json:<br> 
         id:string,<br> 
         type:payment_type,<br> 
         creditor:string,<br> 
